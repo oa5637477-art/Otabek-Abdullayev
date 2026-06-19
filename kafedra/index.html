@@ -1,0 +1,3475 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>TerDMAU — Neftgaz va Konchilik ishi Kafedra Portali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* ════════════════════════════════════════════
+   RESET & VARIABLES
+════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #F4F7FC;
+      color: #1A2740;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #EEF2F9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2563EB;
+      border-radius: 5px;
+    }
+
+    ::selection {
+      background: rgba(37, 99, 235, .18);
+    }
+
+    /* ════ COLORS ════ */
+    :root {
+      --blue: #2563EB;
+      --blue2: #1D4ED8;
+      --blue3: #1E40AF;
+      --sky: #0EA5E9;
+      --white: #FFFFFF;
+      --bg: #F4F7FC;
+      --bg2: #EEF3FB;
+      --card: #FFFFFF;
+      --border: #D9E3F5;
+      --border2: #B8CCF0;
+      --txt: #1A2740;
+      --txt2: #4B5E7A;
+      --txt3: #8A9AB8;
+      --green: #059669;
+      --amber: #D97706;
+      --red: #DC2626;
+      --shadow: 0 2px 16px rgba(37, 99, 235, .1);
+      --shadow2: 0 8px 40px rgba(37, 99, 235, .14);
+    }
+
+    /* ════ LAYOUT ════ */
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ════════════════════════════════════════════
+   LOADER
+════════════════════════════════════════════ */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--blue3);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity .55s, visibility .55s;
+    }
+
+    #loader.out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .ld-uni {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, .55);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .ld-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .ld-bar {
+      width: 200px;
+      height: 3px;
+      background: rgba(255, 255, 255, .2);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .ld-fill {
+      height: 100%;
+      background: #fff;
+      animation: ldf 1.3s ease-out forwards;
+    }
+
+    @keyframes ldf {
+      from {
+        width: 0
+      }
+
+      to {
+        width: 100%
+      }
+    }
+
+    /* ════════════════════════════════════════════
+   TOPBAR — thin university strip
+════════════════════════════════════════════ */
+    .topbar {
+      background: var(--blue3);
+      padding: 7px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .75);
+      letter-spacing: .3px;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .topbar-link {
+      color: rgba(255, 255, 255, .65);
+      text-decoration: none;
+      transition: .2s;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+    }
+
+    .topbar-link:hover {
+      color: #fff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-lang {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: .2s;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--blue3);
+    }
+
+    .lang-btn:not(.active) {
+      background: rgba(255, 255, 255, .15);
+      color: rgba(255, 255, 255, .7);
+    }
+
+    /* ════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════ */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 400;
+      box-shadow: 0 2px 12px rgba(37, 99, 235, .06);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--blue3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      letter-spacing: .5px;
+      flex-shrink: 0;
+      transition: transform .25s;
+    }
+
+    .nav-logo:hover .nav-logo-icon {
+      transform: scale(1.07);
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue3);
+      line-height: 1.15;
+    }
+
+    .nav-logo-sub {
+      font-size: 10px;
+      color: var(--txt3);
+      max-width: 185px;
+      line-height: 1.3;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nl {
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--txt2);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: .2s;
+      white-space: nowrap;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .nl:hover {
+      color: var(--blue);
+      background: var(--bg2);
+    }
+
+    .nl.on {
+      color: var(--blue);
+      background: rgba(37, 99, 235, .08);
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-search-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--txt2);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s;
+    }
+
+    .nav-search-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .nav-cta {
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: .2s;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--blue2);
+      box-shadow: 0 4px 18px rgba(37, 99, 235, .3);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--txt);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    /* ════════════════════════════════════════════
+   SEARCH
+════════════════════════════════════════════ */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(26, 39, 64, .6);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 100px;
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s;
+    }
+
+    .search-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 20px;
+    }
+
+    .s-wrap {
+      position: relative;
+    }
+
+    .s-input {
+      width: 100%;
+      padding: 16px 52px;
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fff;
+      border: 2px solid var(--border2);
+      color: var(--txt);
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      box-shadow: var(--shadow2);
+    }
+
+    .s-input:focus {
+      border-color: var(--blue);
+    }
+
+    .s-icon {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 19px;
+      color: var(--blue);
+      pointer-events: none;
+    }
+
+    .s-close {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--txt3);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .s-results {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .s-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: .2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .s-item:hover {
+      border-color: var(--blue);
+      background: var(--bg2);
+    }
+
+    .s-item i {
+      font-size: 18px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .s-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--txt);
+    }
+
+    .s-item-sub {
+      font-size: 11.5px;
+      color: var(--txt3);
+    }
+
+    /* ════════════════════════════════════════════
+   PAGE SYSTEM
+════════════════════════════════════════════ */
+    .page {
+      display: none;
+      animation: pgIn .4s ease;
+    }
+
+    .page.on {
+      display: block;
+    }
+
+    @keyframes pgIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ════════════════════════════════════════════
+   SECTION
+════════════════════════════════════════════ */
+    .sec {
+      padding: 80px 0;
+    }
+
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .sec-label::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: var(--txt);
+    }
+
+    .sec-title .hi {
+      color: var(--blue);
+      font-style: italic;
+    }
+
+    .sec-desc {
+      font-size: 14.5px;
+      color: var(--txt2);
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 52px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════ */
+    .btn-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, .28);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+      cursor: pointer;
+      transition: .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-outline:hover {
+      background: rgba(37, 99, 235, .06);
+      transform: translateY(-2px);
+    }
+
+    /* ════════════════════════════════════════════
+   HOME
+════════════════════════════════════════════ */
+    .hero {
+      background: linear-gradient(135deg, var(--blue3) 0%, #1E3A8A 45%, #1D4ED8 100%);
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-bg-pattern::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .hero-bg-pattern::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -60px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 80px 32px;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .2);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .85);
+      letter-spacing: .8px;
+    }
+
+    .hero-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      flex-shrink: 0;
+      animation: pdot 2s infinite;
+    }
+
+    @keyframes pdot {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .35
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4.5vw, 54px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #93C5FD;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: rgba(255, 255, 255, .75);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #fff;
+      color: var(--blue3);
+      border: none;
+      cursor: pointer;
+      transition: .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-white:hover {
+      background: #EFF6FF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, .4);
+      cursor: pointer;
+      transition: .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .7);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .hstat {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      transition: .25s;
+      cursor: default;
+    }
+
+    .hstat:hover {
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .hstat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hstat-l {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, .65);
+      margin-top: 4px;
+      letter-spacing: .3px;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 14px;
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: .25s;
+      cursor: pointer;
+    }
+
+    .hero-card:hover {
+      background: rgba(255, 255, 255, .18);
+      transform: translateX(6px);
+    }
+
+    .hero-card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .hero-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .hero-card-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .65);
+    }
+
+    /* Quick strip below hero */
+    .quickstrip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 22px 32px;
+    }
+
+    .qs-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 20px;
+    }
+
+    .qs-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .qs-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .qi-b {
+      background: rgba(37, 99, 235, .1);
+      color: var(--blue);
+    }
+
+    .qi-g {
+      background: rgba(5, 150, 105, .1);
+      color: var(--green);
+    }
+
+    .qi-a {
+      background: rgba(217, 119, 6, .1);
+      color: var(--amber);
+    }
+
+    .qi-s {
+      background: rgba(14, 165, 233, .1);
+      color: var(--sky);
+    }
+
+    .qi-r {
+      background: rgba(220, 38, 38, .1);
+      color: var(--red);
+    }
+
+    .qs-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--txt);
+    }
+
+    .qs-sub {
+      font-size: 11px;
+      color: var(--txt3);
+    }
+
+    /* Ticker */
+    .ticker-bar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      white-space: nowrap;
+      animation: tick 32s linear infinite;
+    }
+
+    .ticker-inner:hover {
+      animation-play-state: paused;
+    }
+
+    .tick-label {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--blue);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      letter-spacing: .5px;
+    }
+
+    .tick-item {
+      font-size: 12px;
+      color: var(--txt2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tick-sep {
+      color: var(--blue);
+      font-size: 8px;
+      opacity: .5;
+    }
+
+    @keyframes tick {
+      from {
+        transform: translateX(100vw)
+      }
+
+      to {
+        transform: translateX(-100%)
+      }
+    }
+
+    /* ════════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════════ */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .feat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: .3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feat::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--sky));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .feat:hover {
+      border-color: var(--border2);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow2);
+    }
+
+    .feat:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .fi-b {
+      background: rgba(37, 99, 235, .1);
+      color: var(--blue);
+      border: 1px solid rgba(37, 99, 235, .2);
+    }
+
+    .fi-s {
+      background: rgba(14, 165, 233, .1);
+      color: var(--sky);
+      border: 1px solid rgba(14, 165, 233, .2);
+    }
+
+    .fi-g {
+      background: rgba(5, 150, 105, .1);
+      color: var(--green);
+      border: 1px solid rgba(5, 150, 105, .2);
+    }
+
+    .fi-a {
+      background: rgba(217, 119, 6, .1);
+      color: var(--amber);
+      border: 1px solid rgba(217, 119, 6, .2);
+    }
+
+    .fi-r {
+      background: rgba(220, 38, 38, .1);
+      color: var(--red);
+      border: 1px solid rgba(220, 38, 38, .15);
+    }
+
+    .fi-v {
+      background: rgba(109, 40, 217, .1);
+      color: #7C3AED;
+      border: 1px solid rgba(109, 40, 217, .2);
+    }
+
+    .feat-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 8px;
+    }
+
+    .feat-text {
+      font-size: 13px;
+      color: var(--txt2);
+      line-height: 1.7;
+    }
+
+    /* Dir */
+    .dir-wrap {
+      margin-top: 52px;
+    }
+
+    .dir-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--txt);
+    }
+
+    .dir {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      transition: .25s;
+      cursor: default;
+    }
+
+    .dir:hover {
+      border-color: var(--border2);
+      box-shadow: var(--shadow);
+      transform: translateX(4px);
+    }
+
+    .dir-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      min-width: 26px;
+      padding-top: 2px;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: .5px;
+    }
+
+    .dir-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 3px;
+    }
+
+    .dir-sub {
+      font-size: 12px;
+      color: var(--txt2);
+    }
+
+    /* Timeline */
+    .tl-wrap {
+      margin-top: 52px;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .tl-wrap::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue), rgba(37, 99, 235, .15));
+    }
+
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--txt);
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 24px 24px;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .2);
+    }
+
+    .tl-year {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: .5px;
+      margin-bottom: 5px;
+    }
+
+    .tl-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 3px;
+    }
+
+    .tl-text {
+      font-size: 12.5px;
+      color: var(--txt2);
+    }
+
+    /* ════════════════════════════════════════════
+   TEACHERS
+════════════════════════════════════════════ */
+    .teach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .tc {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .tc:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow2);
+      border-color: var(--border2);
+    }
+
+    .tc-head {
+      background: linear-gradient(135deg, var(--blue3), var(--blue));
+      padding: 28px 20px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .tc-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      background: rgba(255, 255, 255, .2);
+      color: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(255, 255, 255, .25);
+    }
+
+    .tc-av {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #fff;
+      border: 3px solid rgba(255, 255, 255, .3);
+    }
+
+    .av1 {
+      background: rgba(255, 255, 255, .25);
+      color: #fff;
+    }
+
+    .av2 {
+      background: rgba(14, 165, 233, .6);
+    }
+
+    .av3 {
+      background: rgba(5, 150, 105, .6);
+    }
+
+    .av4 {
+      background: rgba(109, 40, 217, .6);
+    }
+
+    .av5 {
+      background: rgba(217, 119, 6, .6);
+    }
+
+    .av6 {
+      background: rgba(220, 38, 38, .5);
+    }
+
+    .tc-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .tc-deg {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .7);
+      font-weight: 500;
+    }
+
+    .tc-body {
+      padding: 18px 20px;
+    }
+
+    .tc-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: var(--txt2);
+    }
+
+    .tc-row i {
+      font-size: 15px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .tc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .tc-tag {
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--bg2);
+      color: var(--blue);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .tc-mail {
+      font-size: 11.5px;
+      color: var(--blue);
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      word-break: break-all;
+    }
+
+    /* ════════════════════════════════════════════
+   STUDENTS
+════════════════════════════════════════════ */
+    .podium {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 40px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .pod {
+      flex: 1;
+      min-width: 200px;
+      padding: 26px 18px 20px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: #fff;
+      transition: .3s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .pod:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow2);
+    }
+
+    .pod.p1 {
+      border-color: rgba(37, 99, 235, .35);
+      box-shadow: 0 4px 24px rgba(37, 99, 235, .12);
+    }
+
+    .pod-crown {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .pod-av {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 19px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .pod-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 3px;
+    }
+
+    .pod-gpa {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 8px 0 4px;
+    }
+
+    .pod-major {
+      font-size: 11px;
+      color: var(--txt3);
+      line-height: 1.4;
+    }
+
+    .pod-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    .pt1 {
+      background: rgba(37, 99, 235, .1);
+      color: var(--blue);
+      border: 1px solid rgba(37, 99, 235, .25);
+    }
+
+    .pt2 {
+      background: rgba(14, 165, 233, .1);
+      color: var(--sky);
+      border: 1px solid rgba(14, 165, 233, .25);
+    }
+
+    .pt3 {
+      background: rgba(5, 150, 105, .1);
+      color: var(--green);
+      border: 1px solid rgba(5, 150, 105, .25);
+    }
+
+    .ftabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .ftab {
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--txt2);
+      cursor: pointer;
+      transition: .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .ftab:hover:not(.on) {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .ftab.on {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      font-weight: 600;
+    }
+
+    .stgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .stcard {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .stcard:hover {
+      border-color: var(--blue);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow2);
+    }
+
+    .st-rank {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 20px;
+      margin-bottom: 13px;
+      letter-spacing: .5px;
+    }
+
+    .r1 {
+      background: rgba(37, 99, 235, .1);
+      color: var(--blue);
+      border: 1px solid rgba(37, 99, 235, .25);
+    }
+
+    .r2 {
+      background: rgba(14, 165, 233, .1);
+      color: var(--sky);
+      border: 1px solid rgba(14, 165, 233, .2);
+    }
+
+    .r3 {
+      background: rgba(5, 150, 105, .1);
+      color: var(--green);
+      border: 1px solid rgba(5, 150, 105, .2);
+    }
+
+    .rx {
+      background: var(--bg2);
+      color: var(--txt3);
+      border: 1px solid var(--border);
+    }
+
+    .st-av {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      border: 2px solid var(--border);
+    }
+
+    .st-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 3px;
+    }
+
+    .st-gpa {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 8px 0 4px;
+    }
+
+    .st-major {
+      font-size: 11px;
+      color: var(--txt3);
+      line-height: 1.4;
+    }
+
+    .st-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .st-tag {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--bg2);
+      color: var(--blue);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    /* ════════════════════════════════════════════
+   ACHIEVEMENTS
+════════════════════════════════════════════ */
+    .stats-banner {
+      background: linear-gradient(135deg, var(--blue3), var(--blue));
+      border-radius: 18px;
+      padding: 40px;
+      margin-bottom: 52px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 28px;
+      text-align: center;
+    }
+
+    .sb-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .sb-l {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .75);
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .sb-s {
+      font-size: 10px;
+      color: rgba(255, 255, 255, .5);
+      margin-top: 2px;
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .ach {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .ach:hover {
+      border-color: var(--blue);
+      transform: translateX(5px);
+      box-shadow: var(--shadow);
+    }
+
+    .ach-med {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .mg {
+      background: rgba(37, 99, 235, .1);
+      border: 1px solid rgba(37, 99, 235, .2);
+    }
+
+    .ms {
+      background: rgba(14, 165, 233, .1);
+      border: 1px solid rgba(14, 165, 233, .2);
+    }
+
+    .mc {
+      background: rgba(5, 150, 105, .1);
+      border: 1px solid rgba(5, 150, 105, .2);
+    }
+
+    .me {
+      background: rgba(217, 119, 6, .1);
+      border: 1px solid rgba(217, 119, 6, .2);
+    }
+
+    .mp {
+      background: rgba(109, 40, 217, .1);
+      border: 1px solid rgba(109, 40, 217, .2);
+    }
+
+    .ach-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 5px;
+    }
+
+    .ach-desc {
+      font-size: 12.5px;
+      color: var(--txt2);
+      line-height: 1.7;
+    }
+
+    .ach-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ach-yr {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue);
+      background: rgba(37, 99, 235, .08);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(37, 99, 235, .15);
+      letter-spacing: .3px;
+    }
+
+    .ach-lv {
+      font-size: 10px;
+      color: var(--txt3);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 52px;
+    }
+
+    @media(max-width:680px) {
+      .charts-row {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .chart-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-title i {
+      color: var(--blue);
+      font-size: 18px;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 220px;
+    }
+
+    /* ════════════════════════════════════════════
+   NEWS
+════════════════════════════════════════════ */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .nc {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .3s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nc:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow2);
+      border-color: var(--border2);
+    }
+
+    .nc-img {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+      background: linear-gradient(135deg, var(--blue3), var(--blue));
+    }
+
+    .nc2-img {
+      background: linear-gradient(135deg, #065F46, #059669);
+    }
+
+    .nc3-img {
+      background: linear-gradient(135deg, #1E3A8A, #0EA5E9);
+    }
+
+    .nc4-img {
+      background: linear-gradient(135deg, #78350F, #D97706);
+    }
+
+    .nc5-img {
+      background: linear-gradient(135deg, #4C1D95, #7C3AED);
+    }
+
+    .nc6-img {
+      background: linear-gradient(135deg, #7F1D1D, #DC2626);
+    }
+
+    .nc-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: .5px;
+    }
+
+    .nb1 {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .nb2 {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .nb3 {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .nb4 {
+      background: var(--amber);
+      color: #fff;
+    }
+
+    .nc-body {
+      padding: 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nc-date {
+      font-size: 10.5px;
+      color: var(--txt3);
+      margin-bottom: 7px;
+      letter-spacing: .3px;
+    }
+
+    .nc-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .nc-excerpt {
+      font-size: 12px;
+      color: var(--txt2);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .nc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 11px;
+      color: var(--txt3);
+    }
+
+    .nc-read {
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 11.5px;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: .2s;
+    }
+
+    .nc-read:hover {
+      color: var(--blue2);
+    }
+
+    /* ════════════════════════════════════════════
+   GALLERY
+════════════════════════════════════════════ */
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .gal-item {
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      cursor: pointer;
+      transition: .3s;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .gal-item:hover {
+      transform: scale(1.04);
+      box-shadow: var(--shadow2);
+      border-color: var(--border2);
+    }
+
+    .g1 {
+      background: linear-gradient(135deg, #EFF6FF, #DBEAFE)
+    }
+
+    .g2 {
+      background: linear-gradient(135deg, #ECFDF5, #D1FAE5)
+    }
+
+    .g3 {
+      background: linear-gradient(135deg, #FFF7ED, #FDE68A)
+    }
+
+    .g4 {
+      background: linear-gradient(135deg, #FDF4FF, #E9D5FF)
+    }
+
+    .g5 {
+      background: linear-gradient(135deg, #F0F9FF, #BAE6FD)
+    }
+
+    .g6 {
+      background: linear-gradient(135deg, #FFF1F2, #FECDD3)
+    }
+
+    .g7 {
+      background: linear-gradient(135deg, #F0FDF4, #BBF7D0)
+    }
+
+    .g8 {
+      background: linear-gradient(135deg, #FFFBEB, #FDE68A)
+    }
+
+    .gal-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 14px;
+      background: linear-gradient(transparent, rgba(26, 39, 64, .6));
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* ════════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 28px;
+    }
+
+    @media(max-width:720px) {
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .ci {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ci-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: .2s;
+    }
+
+    .ci-item:hover {
+      border-color: var(--border2);
+      box-shadow: var(--shadow);
+    }
+
+    .ci-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(37, 99, 235, .08);
+      border: 1px solid rgba(37, 99, 235, .15);
+      font-size: 18px;
+      color: var(--blue);
+    }
+
+    .ci-label {
+      font-size: 10px;
+      color: var(--txt3);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      font-weight: 500;
+    }
+
+    .ci-val {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--txt);
+      margin-top: 2px;
+    }
+
+    .cf {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .cf-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--txt);
+    }
+
+    .fg {
+      margin-bottom: 15px;
+    }
+
+    .fl {
+      font-size: 11px;
+      color: var(--txt2);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .fi,
+    .fta,
+    .fs {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--txt);
+      font-size: 13.5px;
+      font-family: 'DM Sans', sans-serif;
+      transition: .2s;
+      appearance: none;
+    }
+
+    .fi:focus,
+    .fta:focus,
+    .fs:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+    }
+
+    .fi::placeholder,
+    .fta::placeholder {
+      color: var(--txt3);
+    }
+
+    .fta {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .frow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media(max-width:520px) {
+      .frow {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* ════════════════════════════════════════════
+   MODAL / TOAST / BACK-TOP
+════════════════════════════════════════════ */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 700;
+      background: rgba(26, 39, 64, .55);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .modal-bg.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(37, 99, 235, .18);
+      transform: scale(.93);
+      transition: .35s cubic-bezier(.22, .68, 0, 1.2);
+    }
+
+    .modal-bg.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-em {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--txt);
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--txt2);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .modal-close {
+      padding: 11px 30px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      transition: .2s;
+    }
+
+    .modal-close:hover {
+      background: var(--blue2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 800;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 13px;
+      color: var(--txt);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transform: translateY(70px);
+      opacity: 0;
+      transition: .4s cubic-bezier(.22, .68, 0, 1.2);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, .15);
+      max-width: 320px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 200;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 19px;
+      cursor: pointer;
+      transition: .3s;
+      opacity: 0;
+      transform: translateY(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .back-top.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-top:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    /* ════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════ */
+    footer {
+      background: var(--blue3);
+      color: rgba(255, 255, 255, .85);
+      padding: 48px 32px 32px;
+      text-align: center;
+    }
+
+    .ft-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .ft-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .6);
+      margin-bottom: 28px;
+    }
+
+    .ft-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .ft-l {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, .65);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: .2s;
+    }
+
+    .ft-l:hover {
+      color: #fff;
+    }
+
+    .ft-copy {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .4);
+      margin-top: 8px;
+    }
+
+    /* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+    @media(max-width:860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 70px 24px;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links.mob {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 24px 20px;
+        z-index: 300;
+        box-shadow: 0 8px 24px rgba(37, 99, 235, .08);
+      }
+
+      .nl {
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        padding: 12px 8px;
+        text-align: left;
+      }
+
+      .nav-inner {
+        position: relative;
+      }
+
+      .sec {
+        padding: 52px 0;
+      }
+
+      .topbar {
+        display: none;
+      }
+
+      .podium {
+        flex-direction: column;
+      }
+
+      .pod {
+        min-width: auto;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="ld-uni">Termiz davlat muhandislik va agrotexnologiyalar universiteti</div>
+    <div class="ld-name">TerDMAU</div>
+    <div class="ld-bar">
+      <div class="ld-fill"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><i class="ti ti-circle-check" style="color:var(--green);font-size:18px"></i><span
+      id="tmsg"></span></div>
+
+  <!-- BACK TOP -->
+  <div class="back-top" id="bTop" onclick="scrollTo({top:0,behavior:'smooth'})"><i class="ti ti-arrow-up"></i></div>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-em" id="mem"></div>
+      <div class="modal-title" id="mttl"></div>
+      <div class="modal-desc" id="mdsc"></div>
+      <button class="modal-close" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-overlay" id="sov" onclick="if(event.target===this)closeSrch()">
+    <div class="search-box">
+      <div class="s-wrap">
+        <i class="ti ti-search s-icon"></i>
+        <input class="s-input" id="sinput" placeholder="Qidiring... (o'qituvchi, bo'lim, yutuq)"
+          oninput="doSearch(this.value)" />
+        <button class="s-close" onclick="closeSrch()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="s-results" id="sres"></div>
+    </div>
+  </div>
+
+  <div class="portal">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:6px"><i class="ti ti-map-pin" style="font-size:13px"></i>Termiz,
+        Surxondaryo viloyati, O'zbekiston</div>
+      <div class="topbar-right">
+        <div class="topbar-links">
+          <button class="topbar-link" onclick="go('contact')"><i class="ti ti-phone" style="font-size:12px"></i> +998 94
+            336 32 30</button>
+          <button class="topbar-link" onclick="go('contact')"><i class="ti ti-mail" style="font-size:12px"></i>
+            neftgaz@terdmau.uz</button>
+        </div>
+        <div class="topbar-lang">
+          <button class="lang-btn active">UZ</button>
+          <button class="lang-btn">RU</button>
+          <button class="lang-btn">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-inner">
+        <div class="nav-logo" onclick="go('home')">
+          <div class="nav-logo-icon">NK</div>
+          <div>
+            <div class="nav-logo-text">TerDMAU</div>
+            <div class="nav-logo-sub">Neftgaz va Konchilik ishi kafedra portali</div>
+          </div>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <button class="nl on" onclick="go('home')">Bosh sahifa</button>
+          <button class="nl" onclick="go('about')">Kafedra</button>
+          <button class="nl" onclick="go('teachers')">O'qituvchilar</button>
+          <button class="nl" onclick="go('students')">Talabalar</button>
+          <button class="nl" onclick="go('achievements')">Yutuqlar</button>
+          <button class="nl" onclick="go('news')">Yangiliklar</button>
+          <button class="nl" onclick="go('gallery')">Galereya</button>
+          <button class="nl" onclick="go('contact')">Bog'lanish</button>
+        </div>
+        <div class="nav-right">
+          <button class="nav-search-btn" onclick="openSrch()"><i class="ti ti-search"></i></button>
+          <button class="nav-cta" onclick="go('contact')">Bog'lanish</button>
+          <button class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- TICKER -->
+    <div class="ticker-bar">
+      <div class="ticker-inner">
+        <span class="tick-label">YANGILIKLAR</span>
+        <span class="tick-item"><i class="ti ti-star" style="color:var(--blue)"></i> Olimpiada g'oliblari e'lon qilindi
+          — 2024</span>
+        <span class="tick-sep">◆</span>
+        <span class="tick-item"><i class="ti ti-file-text" style="color:var(--sky)"></i> 8 ta WOS/Scopus maqolasi chop
+          etildi</span>
+        <span class="tick-sep">◆</span>
+        <span class="tick-item"><i class="ti ti-world" style="color:var(--green)"></i> Xitoy universiteti bilan
+          hamkorlik shartnomasi imzolandi</span>
+        <span class="tick-sep">◆</span>
+        <span class="tick-item"><i class="ti ti-award" style="color:var(--amber)"></i> 2 nafar Prezident stipendiyachisi
+          — kafedra rekordi</span>
+        <span class="tick-sep">◆</span>
+        <span class="tick-item"><i class="ti ti-users" style="color:var(--blue)"></i> 2025/2026 o'quv yili uchun qabul
+          boshlandi</span>
+        <span class="tick-sep">◆</span>
+        <span class="tick-label">YANGILIKLAR</span>
+        <span class="tick-item"><i class="ti ti-star" style="color:var(--blue)"></i> Olimpiada g'oliblari e'lon qilindi
+          — 2024</span>
+        <span class="tick-sep">◆</span>
+        <span class="tick-item"><i class="ti ti-file-text" style="color:var(--sky)"></i> 8 ta WOS/Scopus maqolasi chop
+          etildi</span>
+        <span class="tick-sep">◆</span>
+      </div>
+    </div>
+
+    <!-- ══════ HOME ══════ -->
+    <div id="page-home" class="page on">
+      <div class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-dots"></div>
+        <div class="hero-inner">
+          <div>
+            <div class="hero-tag"><span class="hero-tag-dot"></span>Termiz davlat muhandislik va agrotexnologiyalar
+              universiteti</div>
+            <h1 class="hero-title">Neftgaz va<br><em>Konchilik Ishi</em><br>Kafedra Portali</h1>
+            <p class="hero-subtitle">Kafedramiz zamonaviy ta'lim, ilmiy tadqiqotlar va amaliy ko'nikmalarni
+              uyg'unlashtirgan holda kelajak mutaxassislarni tayyorlaydi.</p>
+            <div class="hero-btns">
+              <button class="btn-white" onclick="go('about')"><i class="ti ti-info-circle"></i>Kafedra haqida</button>
+              <button class="btn-ghost" onclick="go('teachers')"><i class="ti ti-users"></i>O'qituvchilar</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hstat">
+                <div class="hstat-n" data-c="18">0</div>
+                <div class="hstat-l">O'qituvchilar</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-n" data-c="320">0</div>
+                <div class="hstat-l">Talabalar</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-n" data-c="45">0</div>
+                <div class="hstat-l">Ilmiy ishlar</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-n" data-c="12">0</div>
+                <div class="hstat-l">Yutuqlar</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-n" data-c="3">0</div>
+                <div class="hstat-l">Patentlar</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-n" data-c="5">0</div>
+                <div class="hstat-l">Hamkor univ.</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-card" onclick="go('about')">
+              <div class="hero-card-icon">🎯</div>
+              <div>
+                <div class="hero-card-title">Missiya va vizyon</div>
+                <div class="hero-card-sub">Kafedra maqsad va yo'nalishlari</div>
+              </div>
+            </div>
+            <div class="hero-card" onclick="go('teachers')">
+              <div class="hero-card-icon">👨‍🏫</div>
+              <div>
+                <div class="hero-card-title">18+ o'qituvchi</div>
+                <div class="hero-card-sub">Professor-dotsent jamoasi</div>
+              </div>
+            </div>
+            <div class="hero-card" onclick="go('students')">
+              <div class="hero-card-icon">🏆</div>
+              <div>
+                <div class="hero-card-title">Iqtidorli talabalar</div>
+                <div class="hero-card-sub">Reyting va yutuqlar</div>
+              </div>
+            </div>
+            <div class="hero-card" onclick="go('achievements')">
+              <div class="hero-card-icon">📄</div>
+              <div>
+                <div class="hero-card-title">Ilmiy natijalar</div>
+                <div class="hero-card-sub">WOS, Scopus, patentlar</div>
+              </div>
+            </div>
+            <div class="hero-card" onclick="go('news')">
+              <div class="hero-card-icon">📰</div>
+              <div>
+                <div class="hero-card-title">So'nggi yangiliklar</div>
+                <div class="hero-card-sub">Kafedra hayotidan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="quickstrip">
+        <div class="qs-grid">
+          <div class="qs-item">
+            <div class="qs-icon qi-b"><i class="ti ti-flask"></i></div>
+            <div>
+              <div class="qs-title">Ilmiy laboratoriya</div>
+              <div class="qs-sub">Zamonaviy jihozlar</div>
+            </div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-icon qi-g"><i class="ti ti-world"></i></div>
+            <div>
+              <div class="qs-title">Xalqaro hamkorlik</div>
+              <div class="qs-sub">5 ta xorijiy univ.</div>
+            </div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-icon qi-a"><i class="ti ti-building-factory"></i></div>
+            <div>
+              <div class="qs-title">Amaliyot bazasi</div>
+              <div class="qs-sub">Real ishlab chiqarish</div>
+            </div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-icon qi-s"><i class="ti ti-certificate"></i></div>
+            <div>
+              <div class="qs-title">Akkreditatsiya</div>
+              <div class="qs-sub">Xalqaro standart</div>
+            </div>
+          </div>
+          <div class="qs-item">
+            <div class="qs-icon qi-r"><i class="ti ti-award"></i></div>
+            <div>
+              <div class="qs-title">12+ Yutuq</div>
+              <div class="qs-sub">2020–2024 yillar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ ABOUT ══════ -->
+    <div id="page-about" class="page">
+      <div class="wrap">
+        <div class="sec">
+          <div class="sec-label">Kafedra haqida</div>
+          <h2 class="sec-title">Bilim va <span class="hi">tajriba</span> uyg'unligida</h2>
+          <p class="sec-desc">Neftgaz va Konchilik ishi kafedrasi — zamonaviy ta'lim, fundamental fan va amaliy
+            tadqiqotlarni birlashtirgan ilmiy-pedagogik markaz. Maqsadimiz kelajak avlod uchun mustahkam bilim
+            poydevorini yaratish.</p>
+          <div class="feat-grid">
+            <div class="feat"
+              onclick="openModal('🎯','Missiya','Yuqori malakali, raqobatbardosh neft-gaz va konchilik sohasining mutaxassislarini tayyorlash va ilm-fan rivojiga hissa qo\'shish. Har yili 60+ bitiruvchi ishlab chiqarishga yo\'naltiriladi.')">
+              <div class="feat-icon fi-b"><i class="ti ti-target"></i></div>
+              <div class="feat-title">Missiya</div>
+              <div class="feat-text">Yuqori malakali, raqobatbardosh neft-gaz va konchilik sohasining mutaxassislarini
+                tayyorlash va ilm-fan rivojiga hissa qo'shish.</div>
+            </div>
+            <div class="feat"
+              onclick="openModal('👁️','Vizyon','2030-yilgacha TOP-10 O\'zbekiston universitetlari reytingiga kirish va Markaziy Osiyo miqyosida yetakchi ilmiy markaz maqomini qozonish.')">
+              <div class="feat-icon fi-s"><i class="ti ti-eye"></i></div>
+              <div class="feat-title">Vizyon</div>
+              <div class="feat-text">Mintaqaning yetakchi ilmiy-ta'lim markaziga aylanish va xalqaro maydonda tan
+                olinish, zamonaviy energetika tarmoqlarida innovatsiyalarni yaratish.</div>
+            </div>
+            <div class="feat"
+              onclick="openModal('💚','Qadriyatlar','Halollik, kasbiy mas\'uliyat, innovatsiyaga ochiqlik va talaba-markazli yondashuv. Har bir talaba individual e\'tibor va yo\'l-yo\'riq oladi.')">
+              <div class="feat-icon fi-g"><i class="ti ti-heart"></i></div>
+              <div class="feat-title">Qadriyatlar</div>
+              <div class="feat-text">Halollik, kasbiy mas'uliyat, innovatsiyaga ochiqlik va talaba-markazli yondashuv —
+                kafedramizning asosiy poydevori.</div>
+            </div>
+            <div class="feat"
+              onclick="openModal('🔬','Ilmiy tadqiqotlar','WOS va Scopus bazalarida 45+ maqola, 3 ta ixtiro patenti va davlat hamda xalqaro grantlar sohibi. Har yili 8-12 ta yangi ilmiy ish nashr etiladi.')">
+              <div class="feat-icon fi-a"><i class="ti ti-microscope"></i></div>
+              <div class="feat-title">Ilmiy tadqiqotlar</div>
+              <div class="feat-text">WOS va Scopus bazalarida e'lon qilingan 45+ ilmiy maqola, 3 ta ixtiro patenti va
+                xalqaro grantlar sohibi.</div>
+            </div>
+            <div class="feat"
+              onclick="openModal('⚗️','Laboratoriya bazasi','Burg\'ulash simulator, konchilik stendi, neft-gaz tahlil laboratoriyasi, geofizik o\'lchov asboblari. Amaliy mashg\'ulotlar ulushi — 60%.')">
+              <div class="feat-icon fi-r"><i class="ti ti-flask"></i></div>
+              <div class="feat-title">Laboratoriya bazasi</div>
+              <div class="feat-text">Zamonaviy uskunalar bilan jihozlangan ilmiy laboratoriyalar, simulyatorlar va
+                amaliy mashg'ulot zallari.</div>
+            </div>
+            <div class="feat"
+              onclick="openModal('🌐','Xalqaro hamkorlik','Rossiya, Xitoy, Koreya, Ukraina va Germaniya universitetlari bilan 5 ta memorandum. Talabalar almashinuvi dasturi: har yili 10-15 talaba xorijda ta\'lim olish imkoniyatiga ega.')">
+              <div class="feat-icon fi-v"><i class="ti ti-world"></i></div>
+              <div class="feat-title">Xalqaro hamkorlik</div>
+              <div class="feat-text">Rossiya, Xitoy, Koreya va boshqa mamlakatlar universitetlari bilan ilmiy hamkorlik
+                memorandumlari imzolangan.</div>
+            </div>
+          </div>
+          <div class="dir-wrap">
+            <div class="dir-title">Ta'lim yo'nalishlari</div>
+            <div class="dir">
+              <div class="dir-num">01</div>
+              <div>
+                <div class="dir-name">Neftgaz muhandisligi</div>
+                <div class="dir-sub">Neft va gaz konlarini qazib olish, qayta ishlash texnologiyalari — bakalavr va
+                  magistratura</div>
+              </div>
+            </div>
+            <div class="dir">
+              <div class="dir-num">02</div>
+              <div>
+                <div class="dir-name">Konchilik muhandisligi</div>
+                <div class="dir-sub">Yer osti boyliklarini qazib olish, zarur uskunalarni loyihalash va boshqarish</div>
+              </div>
+            </div>
+            <div class="dir">
+              <div class="dir-num">03</div>
+              <div>
+                <div class="dir-name">Burg'ulash texnologiyasi</div>
+                <div class="dir-sub">Neft-gaz quduqlarini burg'ulash, boshqarish va qayta tiklash usullari</div>
+              </div>
+            </div>
+            <div class="dir">
+              <div class="dir-num">04</div>
+              <div>
+                <div class="dir-name">Neft va gaz transporti</div>
+                <div class="dir-sub">Quvurlar tizimi, pompa stansiyalari, kompressor qurilmalari va ularni boshqarish
+                </div>
+              </div>
+            </div>
+            <div class="dir">
+              <div class="dir-num">05</div>
+              <div>
+                <div class="dir-name">Geologiya va geofizika</div>
+                <div class="dir-sub">Yer qobig'ining tuzilishi, kon topish va tadqiq qilish usullari</div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-wrap">
+            <div class="tl-title">Kafedra tarixi</div>
+            <div class="tl-item">
+              <div class="tl-year">1992</div>
+              <div class="tl-name">Kafedra tashkil etildi</div>
+              <div class="tl-text">TerDMAU tarkibida Neftgazchilik va Konchilik ishi kafedrasi rasman ochildi.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2005</div>
+              <div class="tl-name">Magistratura dasturi</div>
+              <div class="tl-text">Magistratura yo'nalishi ochildi, ilmiy tadqiqotlar faollashdi.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2015</div>
+              <div class="tl-name">Xalqaro akkreditatsiya</div>
+              <div class="tl-text">Birinchi xalqaro hamkorlik shartnomasi imzolandi, laboratoriya yangilandi.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2020</div>
+              <div class="tl-name">Raqamli ta'lim platformasi</div>
+              <div class="tl-text">Online ta'lim tizimi joriy etildi, 3D simulyatorlar ulashdi.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2024</div>
+              <div class="tl-name">Rekord yutuqlar yili</div>
+              <div class="tl-text">8 ta WOS maqolasi, 2 ta Prezident stipendiyachisi, 5 ta xalqaro hamkorlik.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ TEACHERS ══════ -->
+    <div id="page-teachers" class="page">
+      <div class="wrap">
+        <div class="sec">
+          <div class="sec-label">Professor-o'qituvchilar</div>
+          <h2 class="sec-title">Kafedraning <span class="hi">tajribali</span> jamoasi</h2>
+          <p class="sec-desc">Yuqori malakali professor-o'qituvchilarimiz bilan tanishing. Har bir mutaxassis o'z sohasi
+            bo'yicha chuqur bilim va ko'p yillik amaliy tajribaga ega.</p>
+          <div class="teach-grid">
+            <div class="tc">
+              <div class="tc-head">
+                <div class="tc-badge">Kafedra mudiri</div>
+                <div class="tc-av av1">KM</div>
+                <div class="tc-name">F.I.Sh. — Kafedra mudiri</div>
+                <div class="tc-deg">PhD, dotsent</div>
+              </div>
+              <div class="tc-body">
+                <div class="tc-row"><i class="ti ti-briefcase"></i>Neftgazchilik muhandisligi</div>
+                <div class="tc-row"><i class="ti ti-clock"></i>15+ yil pedagogik tajriba</div>
+                <div class="tc-row"><i class="ti ti-file-text"></i>20+ ilmiy maqola</div>
+                <div class="tc-tags"><span class="tc-tag">Neftgazchilik</span><span class="tc-tag">Menejment</span>
+                </div>
+                <div class="tc-mail"><i class="ti ti-mail" style="font-size:12px;margin-right:5px"></i>mudir@terdmau.uz
+                </div>
+              </div>
+            </div>
+            <div class="tc">
+              <div class="tc-head">
+                <div class="tc-badge">Professor</div>
+                <div class="tc-av av2">PR</div>
+                <div class="tc-name">F.I.Sh. — Professor</div>
+                <div class="tc-deg">DSc, professor</div>
+              </div>
+              <div class="tc-body">
+                <div class="tc-row"><i class="ti ti-briefcase"></i>Neft quduqlari burg'ulash</div>
+                <div class="tc-row"><i class="ti ti-clock"></i>25+ yil tajriba</div>
+                <div class="tc-row"><i class="ti ti-file-text"></i>40+ WOS maqolasi</div>
+                <div class="tc-tags"><span class="tc-tag">Burg'ulash</span><span class="tc-tag">Geologiya</span><span
+                    class="tc-tag">Patent</span></div>
+                <div class="tc-mail"><i class="ti ti-mail"
+                    style="font-size:12px;margin-right:5px"></i>professor1@terdmau.uz</div>
+              </div>
+            </div>
+            <div class="tc">
+              <div class="tc-head">
+                <div class="tc-badge">Dotsent</div>
+                <div class="tc-av av3">DT</div>
+                <div class="tc-name">F.I.Sh. — Dotsent</div>
+                <div class="tc-deg">PhD, dotsent</div>
+              </div>
+              <div class="tc-body">
+                <div class="tc-row"><i class="ti ti-briefcase"></i>Konchilik muhandisligi</div>
+                <div class="tc-row"><i class="ti ti-clock"></i>12+ yil tajriba</div>
+                <div class="tc-row"><i class="ti ti-file-text"></i>15+ Scopus maqolasi</div>
+                <div class="tc-tags"><span class="tc-tag">Konchilik</span><span class="tc-tag">Loyihalash</span></div>
+                <div class="tc-mail"><i class="ti ti-mail"
+                    style="font-size:12px;margin-right:5px"></i>dotsent1@terdmau.uz</div>
+              </div>
+            </div>
+            <div class="tc">
+              <div class="tc-head">
+                <div class="tc-badge">Dotsent</div>
+                <div class="tc-av av4">D2</div>
+                <div class="tc-name">F.I.Sh. — Dotsent</div>
+                <div class="tc-deg">DSc, dotsent</div>
+              </div>
+              <div class="tc-body">
+                <div class="tc-row"><i class="ti ti-briefcase"></i>Neft-gaz transporti</div>
+                <div class="tc-row"><i class="ti ti-clock"></i>18+ yil tajriba</div>
+                <div class="tc-row"><i class="ti ti-file-text"></i>22+ ilmiy ish</div>
+                <div class="tc-tags"><span class="tc-tag">Quvurlar</span><span class="tc-tag">Transport</span></div>
+                <div class="tc-mail"><i class="ti ti-mail"
+                    style="font-size:12px;margin-right:5px"></i>dotsent2@terdmau.uz</div>
+              </div>
+            </div>
+            <div class="tc">
+              <div class="tc-head">
+                <div class="tc-badge">Katta o'qituvchi</div>
+                <div class="tc-av av5">KO</div>
+                <div class="tc-name">F.I.Sh. — Katta o'q.</div>
+                <div class="tc-deg">MSc</div>
+              </div>
+              <div class="tc-body">
+                <div class="tc-row"><i class="ti ti-briefcase"></i>Geofizika va geologiya</div>
+                <div class="tc-row"><i class="ti ti-clock"></i>8+ yil tajriba</div>
+                <div class="tc-row"><i class="ti ti-file-text"></i>8+ ilmiy maqola</div>
+                <div class="tc-tags"><span class="tc-tag">Geofizika</span><span class="tc-tag">GIS</span></div>
+                <div class="tc-mail"><i class="ti ti-mail"
+                    style="font-size:12px;margin-right:5px"></i>oqituvchi1@terdmau.uz</div>
+              </div>
+            </div>
+            <div class="tc">
+              <div class="tc-head">
+                <div class="tc-badge">O'qituvchi</div>
+                <div class="tc-av av6">OQ</div>
+                <div class="tc-name">F.I.Sh. — O'qituvchi</div>
+                <div class="tc-deg">MSc</div>
+              </div>
+              <div class="tc-body">
+                <div class="tc-row"><i class="ti ti-briefcase"></i>Ekologiya va xavfsizlik</div>
+                <div class="tc-row"><i class="ti ti-clock"></i>5+ yil tajriba</div>
+                <div class="tc-row"><i class="ti ti-file-text"></i>5+ ilmiy ish</div>
+                <div class="tc-tags"><span class="tc-tag">Ekologiya</span><span class="tc-tag">Xavfsizlik</span></div>
+                <div class="tc-mail"><i class="ti ti-mail"
+                    style="font-size:12px;margin-right:5px"></i>oqituvchi2@terdmau.uz</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ STUDENTS ══════ -->
+    <div id="page-students" class="page">
+      <div class="wrap">
+        <div class="sec">
+          <div class="sec-label">Iqtidorli talabalar</div>
+          <h2 class="sec-title">Kelajak <span class="hi">mutaxassislar</span></h2>
+          <p class="sec-desc">Kafedramizning eng faol va yuqori akademik ko'rsatkichli iqtidorli talabalar reytingi. GPA
+            — 5 ballik tizimda.</p>
+          <div class="podium">
+            <div class="pod p2"
+              onclick="openModal('🥈','Talaba B.M. — 2-o\'rin','Konchilik muhandisligi, 3-kurs. GPA: 3.90. Respublika hakaton g\'olibi, 2 ta ilmiy maqola muallifi, ingliz tili B2 darajasi.')">
+              <div class="pod-crown">🥈</div>
+              <div class="pod-av"
+                style="background:rgba(14,165,233,.15);border:2px solid rgba(14,165,233,.3);color:var(--sky)">BM</div>
+              <div class="pod-name">Talaba B.M.</div>
+              <div class="pod-gpa">3.90</div>
+              <div class="pod-major">Konchilik muhandisligi, 3-kurs</div><span class="pod-tag pt2">2-o'rin</span>
+            </div>
+            <div class="pod p1"
+              onclick="openModal('🏆','Talaba A.T. — 1-o\'rin','Neftgazchilik muhandisligi, 4-kurs. GPA: 3.95. Xalqaro olimpiada g\'olibi, Rektor stipendiyachisi, 3 ta ilmiy maqola muallifi. 2024-yil eng yaxshi talaba unvoni.')">
+              <div class="pod-crown">🏆</div>
+              <div class="pod-av"
+                style="background:rgba(37,99,235,.15);border:2px solid rgba(37,99,235,.35);color:var(--blue)">AT</div>
+              <div class="pod-name">Talaba A.T.</div>
+              <div class="pod-gpa">3.95</div>
+              <div class="pod-major">Neftgazchilik muhandisligi, 4-kurs</div><span class="pod-tag pt1">🥇 Rektor
+                stipendiyasi</span>
+            </div>
+            <div class="pod p3"
+              onclick="openModal('🥉','Talaba X.N. — 3-o\'rin','Burg\'ulash texnologiyasi, 4-kurs. GPA: 3.85. Davlat granti sohibi, ilmiy tadqiqot jamoasi rahbari.')">
+              <div class="pod-crown">🥉</div>
+              <div class="pod-av"
+                style="background:rgba(5,150,105,.12);border:2px solid rgba(5,150,105,.3);color:var(--green)">XN</div>
+              <div class="pod-name">Talaba X.N.</div>
+              <div class="pod-gpa">3.85</div>
+              <div class="pod-major">Burg'ulash texnologiyasi, 4-kurs</div><span class="pod-tag pt3">3-o'rin</span>
+            </div>
+          </div>
+          <div class="ftabs">
+            <button class="ftab on" onclick="filt('all',this)">Barchasi</button>
+            <button class="ftab" onclick="filt('neft',this)">Neftgazchilik</button>
+            <button class="ftab" onclick="filt('konchi',this)">Konchilik</button>
+            <button class="ftab" onclick="filt('burg',this)">Burg'ulash</button>
+            <button class="ftab" onclick="filt('geo',this)">Geologiya</button>
+          </div>
+          <div class="stgrid" id="stgrid">
+            <div class="stcard" data-t="neft">
+              <div class="st-rank r1">🥇 1-o'rin</div>
+              <div class="st-av" style="background:rgba(37,99,235,.1);color:var(--blue)">AT</div>
+              <div class="st-name">Talaba A.T.</div>
+              <div class="st-gpa">3.95</div>
+              <div class="st-major">Neftgazchilik muhandisligi, 4-kurs</div>
+              <div class="st-tags"><span class="st-tag">Olimpiada g'olibi</span><span class="st-tag">Rektor stip.</span>
+              </div>
+            </div>
+            <div class="stcard" data-t="konchi">
+              <div class="st-rank r2">🥈 2-o'rin</div>
+              <div class="st-av" style="background:rgba(14,165,233,.1);color:var(--sky)">BM</div>
+              <div class="st-name">Talaba B.M.</div>
+              <div class="st-gpa">3.90</div>
+              <div class="st-major">Konchilik muhandisligi, 3-kurs</div>
+              <div class="st-tags"><span class="st-tag">Ilmiy maqola</span><span class="st-tag">Hakaton</span></div>
+            </div>
+            <div class="stcard" data-t="burg">
+              <div class="st-rank r3">🥉 3-o'rin</div>
+              <div class="st-av" style="background:rgba(5,150,105,.1);color:var(--green)">XN</div>
+              <div class="st-name">Talaba X.N.</div>
+              <div class="st-gpa">3.85</div>
+              <div class="st-major">Burg'ulash texnologiyasi, 4-kurs</div>
+              <div class="st-tags"><span class="st-tag">Davlat granti</span><span class="st-tag">Tadqiqotchi</span>
+              </div>
+            </div>
+            <div class="stcard" data-t="neft">
+              <div class="st-rank rx">4-o'rin</div>
+              <div class="st-av" style="background:rgba(37,99,235,.08);color:var(--blue)">QA</div>
+              <div class="st-name">Talaba Q.A.</div>
+              <div class="st-gpa">3.80</div>
+              <div class="st-major">Neftgazchilik, 3-kurs</div>
+              <div class="st-tags"><span class="st-tag">Ingliz tili B2</span><span class="st-tag">KPI lideri</span>
+              </div>
+            </div>
+            <div class="stcard" data-t="konchi">
+              <div class="st-rank rx">5-o'rin</div>
+              <div class="st-av" style="background:rgba(5,150,105,.08);color:var(--green)">YR</div>
+              <div class="st-name">Talaba Y.R.</div>
+              <div class="st-gpa">3.75</div>
+              <div class="st-major">Konchilik, 2-kurs</div>
+              <div class="st-tags"><span class="st-tag">Sport ustasi</span><span class="st-tag">Jamoat faoli</span>
+              </div>
+            </div>
+            <div class="stcard" data-t="burg">
+              <div class="st-rank rx">6-o'rin</div>
+              <div class="st-av" style="background:rgba(109,40,217,.08);color:#7C3AED">PM</div>
+              <div class="st-name">Talaba P.M.</div>
+              <div class="st-gpa">3.72</div>
+              <div class="st-major">Burg'ulash, 3-kurs</div>
+              <div class="st-tags"><span class="st-tag">Startap asoschisi</span></div>
+            </div>
+            <div class="stcard" data-t="geo">
+              <div class="st-rank rx">7-o'rin</div>
+              <div class="st-av" style="background:rgba(217,119,6,.08);color:var(--amber)">MO</div>
+              <div class="st-name">Talaba M.O.</div>
+              <div class="st-gpa">3.70</div>
+              <div class="st-major">Geologiya, 4-kurs</div>
+              <div class="st-tags"><span class="st-tag">GIS mutaxassis</span></div>
+            </div>
+            <div class="stcard" data-t="geo">
+              <div class="st-rank rx">8-o'rin</div>
+              <div class="st-av" style="background:rgba(220,38,38,.08);color:var(--red)">SA</div>
+              <div class="st-name">Talaba S.A.</div>
+              <div class="st-gpa">3.68</div>
+              <div class="st-major">Geologiya, 3-kurs</div>
+              <div class="st-tags"><span class="st-tag">Ilmiy to'garak</span><span class="st-tag">Tarjimon</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ ACHIEVEMENTS ══════ -->
+    <div id="page-achievements" class="page">
+      <div class="wrap">
+        <div class="sec">
+          <div class="sec-label">Yutuqlar</div>
+          <h2 class="sec-title">Kafedramizning <span class="hi">muvaffaqiyatlari</span></h2>
+          <p class="sec-desc">Kafedramiz professor-o'qituvchilari va talabalari qo'lga kiritgan ilmiy, akademik va
+            xalqaro natijalar.</p>
+          <div class="stats-banner">
+            <div>
+              <div class="sb-n" data-c="8">0</div>
+              <div class="sb-l">WOS/Scopus</div>
+              <div class="sb-s">2023–2024</div>
+            </div>
+            <div>
+              <div class="sb-n" data-c="3">0</div>
+              <div class="sb-l">Ixtiro patenti</div>
+              <div class="sb-s">O'zbekiston</div>
+            </div>
+            <div>
+              <div class="sb-n" data-c="2">0</div>
+              <div class="sb-l">Prezident stip.</div>
+              <div class="sb-s">2024 rekord</div>
+            </div>
+            <div>
+              <div class="sb-n" data-c="5">0</div>
+              <div class="sb-l">Hamkorlik</div>
+              <div class="sb-s">Memorandumlar</div>
+            </div>
+            <div>
+              <div class="sb-n" data-c="12">0</div>
+              <div class="sb-l">Jami yutuqlar</div>
+              <div class="sb-s">2020–2024</div>
+            </div>
+          </div>
+          <div class="ach-grid">
+            <div class="ach">
+              <div class="ach-med mg">🏆</div>
+              <div>
+                <div class="ach-title">Xalqaro neft-gaz olimpiadasi — 1-o'rin</div>
+                <div class="ach-desc">Toshkentda o'tkazilgan xalqaro olimpiadada kafedra talabasi birinchi o'rinni
+                  egalladi.</div>
+                <div class="ach-meta"><span class="ach-yr">2024</span><span class="ach-lv">Xalqaro daraja</span></div>
+              </div>
+            </div>
+            <div class="ach">
+              <div class="ach-med ms">📄</div>
+              <div>
+                <div class="ach-title">WOS va Scopus — 8 ta maqola</div>
+                <div class="ach-desc">Bir yilda 8 ta WOS/Scopus maqolasi — kafedra rekordi. Neft-gaz va burg'ulash
+                  texnologiyalari.</div>
+                <div class="ach-meta"><span class="ach-yr">2023–2024</span><span class="ach-lv">Xalqaro nashr</span>
+                </div>
+              </div>
+            </div>
+            <div class="ach">
+              <div class="ach-med mg">🥇</div>
+              <div>
+                <div class="ach-title">Respublika olimpiadasi — 3 medal</div>
+                <div class="ach-desc">Respublika "Neft-gaz texnologiyalari" olimpiadasida 3 nafar talaba medal qo'lga
+                  kiritdi.</div>
+                <div class="ach-meta"><span class="ach-yr">2024</span><span class="ach-lv">Respublika</span></div>
+              </div>
+            </div>
+            <div class="ach">
+              <div class="ach-med mc">🤝</div>
+              <div>
+                <div class="ach-title">5 ta xalqaro hamkorlik memorandumi</div>
+                <div class="ach-desc">Rossiya, Xitoy, Koreya, Ukraina va Germaniya universitetlari bilan hamkorlik.
+                </div>
+                <div class="ach-meta"><span class="ach-yr">2023–2024</span><span class="ach-lv">Xalqaro aloqa</span>
+                </div>
+              </div>
+            </div>
+            <div class="ach">
+              <div class="ach-med me">💡</div>
+              <div>
+                <div class="ach-title">3 ta ixtiro patenti</div>
+                <div class="ach-desc">Burg'ulash texnologiyalarining yangi usullari bo'yicha 3 ta O'zbekiston
+                  Respublikasi patenti.</div>
+                <div class="ach-meta"><span class="ach-yr">2022–2023</span><span class="ach-lv">Ixtiro</span></div>
+              </div>
+            </div>
+            <div class="ach">
+              <div class="ach-med mp">🎓</div>
+              <div>
+                <div class="ach-title">Prezident stipendiyachilari — rekord</div>
+                <div class="ach-desc">2 nafar talaba O'zbekiston Prezidenti stipendiyasiga sazovor — kafedra tarixi
+                  bo'yicha rekord.</div>
+                <div class="ach-meta"><span class="ach-yr">2024</span><span class="ach-lv">Milliy tan olinish</span>
+                </div>
+              </div>
+            </div>
+            <div class="ach">
+              <div class="ach-med mg">🔬</div>
+              <div>
+                <div class="ach-title">Davlat ilmiy granti</div>
+                <div class="ach-desc">O'zbekiston Innovatsiya Jamg'armasi tomonidan moliyalashtiriladigan ilmiy tadqiqot
+                  loyihasiga grant.</div>
+                <div class="ach-meta"><span class="ach-yr">2024</span><span class="ach-lv">Milliy grant</span></div>
+              </div>
+            </div>
+            <div class="ach">
+              <div class="ach-med mc">🏅</div>
+              <div>
+                <div class="ach-title">Eng yaxshi kafedra — TerDMAU</div>
+                <div class="ach-desc">Universitetning yillik reytingida "Eng faol ilmiy-tadqiqot kafedrasi" unvoni.
+                </div>
+                <div class="ach-meta"><span class="ach-yr">2023</span><span class="ach-lv">Universitetimiz</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-card">
+              <div class="chart-title"><i class="ti ti-chart-bar"></i>Yillik ilmiy maqolalar</div>
+              <div class="chart-box"><canvas id="chart1"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title"><i class="ti ti-chart-pie"></i>Talabalar ixtisoslik bo'yicha</div>
+              <div class="chart-box"><canvas id="chart2"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ NEWS ══════ -->
+    <div id="page-news" class="page">
+      <div class="wrap">
+        <div class="sec">
+          <div class="sec-label">Yangiliklar</div>
+          <h2 class="sec-title">Kafedra <span class="hi">yangiliklari</span></h2>
+          <p class="sec-desc">Kafedramiz hayotidagi so'nggi voqealar, ilmiy tadqiqotlar, yutuqlar va e'lonlar.</p>
+          <div class="news-grid">
+            <div class="nc">
+              <div class="nc-img"><span>🏆</span><span class="nc-badge nb1">MUHIM</span></div>
+              <div class="nc-body">
+                <div class="nc-date">15 Aprel 2025</div>
+                <div class="nc-title">Talabamiz xalqaro olimpiadada 1-o'rinni egalladi</div>
+                <div class="nc-excerpt">Toshkentda bo'lib o'tgan xalqaro neft-gaz olimpiadasida kafedramiz talabasi A.T.
+                  birinchi o'rinni egalladi va oltin medal bilan taqdirlandi.</div>
+                <div class="nc-footer"><span>👁 1,240 ko'rildi</span><button class="nc-read"
+                    onclick="openModal('🏆','Xalqaro olimpiada g\'olibi','Toshkentda bo\'lib o\'tgan xalqaro neft-gaz olimpiadasida kafedramiz talabasi A.T. birinchi o\'rinni egalladi. U 18 ta mamlakatdan 200+ talaba bilan raqobatlashdi. Natija kafedramiz uchun tarixiy yutuq hisoblanadi.')">Batafsil
+                    →</button></div>
+              </div>
+            </div>
+            <div class="nc">
+              <div class="nc-img nc2-img"><span>📄</span><span class="nc-badge nb2">ILMIY</span></div>
+              <div class="nc-body">
+                <div class="nc-date">10 Aprel 2025</div>
+                <div class="nc-title">WOS jurnalida yangi maqola chop etildi</div>
+                <div class="nc-excerpt">Kafedra professori tomonidan tayyorlangan "Neft quduqlarini burg'ulashning
+                  innovatsion usullari" maqolasi WOS bazasida nashr etildi.</div>
+                <div class="nc-footer"><span>👁 876 ko'rildi</span><button class="nc-read"
+                    onclick="openModal('📄','WOS maqolasi','Kafedra professori tomonidan tayyorlangan maqola Q1 darajasidagi jurnalda nashr etildi. Maqolada neft quduqlarini burg\'ulashning yangi energiya tejamkor usuli taklif etilgan. Impact Factor: 4.2.')">Batafsil
+                    →</button></div>
+              </div>
+            </div>
+            <div class="nc">
+              <div class="nc-img nc3-img"><span>🤝</span><span class="nc-badge nb3">XALQARO</span></div>
+              <div class="nc-body">
+                <div class="nc-date">5 Aprel 2025</div>
+                <div class="nc-title">Xitoy universiteti bilan memorandum imzolandi</div>
+                <div class="nc-excerpt">Xitoy Neft Universiteti (Pekin) bilan talabalar almashinuvi va qo'shma ilmiy
+                  tadqiqotlar bo'yicha hamkorlik memorandumi imzolandi.</div>
+                <div class="nc-footer"><span>👁 654 ko'rildi</span><button class="nc-read"
+                    onclick="openModal('🤝','Xitoy bilan hamkorlik','Xitoy Neft Universiteti (China University of Petroleum, Beijing) bilan 5 yillik hamkorlik shartnomasi imzolandi. Har yili 5-10 talaba almashinuvi va qo\'shma ilmiy loyihalar rejalashtirilgan.')">Batafsil
+                    →</button></div>
+              </div>
+            </div>
+            <div class="nc">
+              <div class="nc-img nc4-img"><span>🎓</span><span class="nc-badge nb4">E'LON</span></div>
+              <div class="nc-body">
+                <div class="nc-date">1 Aprel 2025</div>
+                <div class="nc-title">2025/2026 o'quv yili uchun qabul boshlandi</div>
+                <div class="nc-excerpt">Neftgazchilik muhandisligi, Konchilik muhandisligi va Burg'ulash texnologiyasi
+                  yo'nalishlari bo'yicha yangi talabalar qabuli e'lon qilindi.</div>
+                <div class="nc-footer"><span>👁 2,341 ko'rildi</span><button class="nc-read"
+                    onclick="openModal('🎓','Talabalar qabuli','2025-yil uchun kafedrada 120 ta bakalavr va 30 ta magistratura o\'rni ajratilgan. Davlat granti asosida 60% joy. Qabul imtihonlari: matematika, fizika va kimyo.')">Batafsil
+                    →</button></div>
+              </div>
+            </div>
+            <div class="nc">
+              <div class="nc-img nc5-img"><span>💡</span><span class="nc-badge nb2">PATENT</span></div>
+              <div class="nc-body">
+                <div class="nc-date">25 Mart 2025</div>
+                <div class="nc-title">Kafedra yangi patent oldi</div>
+                <div class="nc-excerpt">Kafedra tadqiqotchilari neft-gaz quduqlarini mustahkamlashning yangi
+                  texnologiyasi bo'yicha O'zbekiston Respublikasi patentini qo'lga kiritdi.</div>
+                <div class="nc-footer"><span>👁 543 ko'rildi</span><button class="nc-read"
+                    onclick="openModal('💡','Yangi patent','Kafedra tadqiqotchilari birgalikda ishlab chiqqan \"
+                    Gorizontal quduqlarni mustahkamlashning kombinatsiyalangan usuli\" ixtirosi uchun O\'zbekiston
+                    Respublikasining rasmiy patenti olindi.')">Batafsil →</button></div>
+              </div>
+            </div>
+            <div class="nc">
+              <div class="nc-img nc6-img"><span>🏅</span><span class="nc-badge nb1">REKORD</span></div>
+              <div class="nc-body">
+                <div class="nc-date">20 Mart 2025</div>
+                <div class="nc-title">2 nafar talabamiz Prezident stipendiyasiga sazovor bo'ldi</div>
+                <div class="nc-excerpt">O'zbekiston Prezidenti stipendiyasiga kafedramizdagi 2 nafar talaba layoqatli
+                  topildi — kafedramiz tarixi rekord natijasi.</div>
+                <div class="nc-footer"><span>👁 1,870 ko'rildi</span><button class="nc-read"
+                    onclick="openModal('🏅','Prezident stipendiyasi','Kafedramizdagi talabalar A.T. va B.M. O\'zbekiston Prezidenti stipendiyasiga sazovor bo\'ldi. Stipendiya miqdori oylik 2.5 million so\'m.')">Batafsil
+                    →</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ GALLERY ══════ -->
+    <div id="page-gallery" class="page">
+      <div class="wrap">
+        <div class="sec">
+          <div class="sec-label">Galereya</div>
+          <h2 class="sec-title">Kafedra <span class="hi">hayoti</span></h2>
+          <p class="sec-desc">Laboratoriyalar, tadbirlar, olimpiadalar, amaliyot va kafedra jamoasining muhim lahzalari.
+          </p>
+          <div class="gal-grid">
+            <div class="gal-item g1"
+              onclick="openModal('🔬','Ilmiy laboratoriya','Kafedramizning zamonaviy neft-gaz tahlili laboratoriyasi. Gaz-xromatograf, viskozimetr, UV-spektrometr va boshqa uskunalar. Talabalar amaliy mashg\'ulotlarni shu yerda o\'tkazadi.')">
+              <span>🔬</span>
+              <div class="gal-label">Ilmiy laboratoriya</div>
+            </div>
+            <div class="gal-item g2"
+              onclick="openModal('⛏️','Burg\'ulash simulyatori','Real neft quduqlarini burg\'ulash jarayonini taqlid qiluvchi zamonaviy simulator. Talabalar xavfsiz muhitda burg\'ulash operatsiyalarini o\'rganadilar.')">
+              <span>⛏️</span>
+              <div class="gal-label">Burg'ulash simulyatori</div>
+            </div>
+            <div class="gal-item g3"
+              onclick="openModal('🏆','Olimpiada marosimi','2024-yil xalqaro neft-gaz olimpiadasi g\'oliblarini mukofotlash marosimi.')">
+              <span>🏆</span>
+              <div class="gal-label">Olimpiada marosimi</div>
+            </div>
+            <div class="gal-item g4"
+              onclick="openModal('🎓','Bitiruvchilar marosimi','2024-yil bitiruvchilar kuni. Bu yil 62 nafar bakalavr va 18 nafar magistr diplom oldi.')">
+              <span>🎓</span>
+              <div class="gal-label">Bitiruvchilar kuni</div>
+            </div>
+            <div class="gal-item g5"
+              onclick="openModal('🌍','Xalqaro konferentsiya','Kafedra mezbonligida o\'tkazilgan mintaqaviy neft-gaz konferentsiyasi. 5 ta mamlakatdan 80+ ishtirokchi.')">
+              <span>🌍</span>
+              <div class="gal-label">Xalqaro konferentsiya</div>
+            </div>
+            <div class="gal-item g6"
+              onclick="openModal('🏭','Amaliyot bazasi','O\'zbekistonning yetakchi neft-gaz kompaniyasida talabalar amaliyoti. Har yili 100+ talaba amaliyot o\'taydi.')">
+              <span>🏭</span>
+              <div class="gal-label">Amaliyot bazasi</div>
+            </div>
+            <div class="gal-item g7"
+              onclick="openModal('📚','Kutubxona','Kafedra ixtisoslashtirilgan kutubxonasi. 5000+ kitob, 200+ jurnal va elektron resurslar bazasi.')">
+              <span>📚</span>
+              <div class="gal-label">Kutubxona</div>
+            </div>
+            <div class="gal-item g8"
+              onclick="openModal('🤝','Hamkorlar bilan uchrashuv','Rossiya Neft Universiteti (GUPN) vakillari bilan hamkorlik uchrashуvi.')">
+              <span>🤝</span>
+              <div class="gal-label">Hamkorlar bilan uchrashuv</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ CONTACT ══════ -->
+    <div id="page-contact" class="page">
+      <div class="wrap">
+        <div class="sec">
+          <div class="sec-label">Bog'lanish</div>
+          <h2 class="sec-title">Biz bilan <span class="hi">aloqa</span></h2>
+          <p class="sec-desc">Savollar, hamkorlik takliflari, talabalar uchun ma'lumot olish yoki kafedraga murojaat
+            qilish uchun bizga murojaat qiling.</p>
+          <div class="contact-grid">
+            <div class="ci">
+              <div class="ci-item">
+                <div class="ci-icon"><i class="ti ti-map-pin"></i></div>
+                <div>
+                  <div class="ci-label">Manzil</div>
+                  <div class="ci-val">Termiz sh., TerDMAU, Neftgazchilik kafedra binosi, 3-qavat, 312-xona</div>
+                </div>
+              </div>
+              <div class="ci-item">
+                <div class="ci-icon"><i class="ti ti-mail"></i></div>
+                <div>
+                  <div class="ci-label">Elektron pochta</div>
+                  <div class="ci-val">neftgaz@terdmau.uz</div>
+                </div>
+              </div>
+              <div class="ci-item">
+                <div class="ci-icon"><i class="ti ti-phone"></i></div>
+                <div>
+                  <div class="ci-label">Telefon</div>
+                  <div class="ci-val">+998 94 002 37 45</div>
+                </div>
+              </div>
+              <div class="ci-item">
+                <div class="ci-icon"><i class="ti ti-brand-telegram"></i></div>
+                <div>
+                  <div class="ci-label">Telegram</div>
+                  <div class="ci-val">@terdmau_neftgaz</div>
+                </div>
+              </div>
+              <div class="ci-item">
+                <div class="ci-icon"><i class="ti ti-clock"></i></div>
+                <div>
+                  <div class="ci-label">Ish vaqti</div>
+                  <div class="ci-val">Dushanba – Juma: 9:00 – 18:00</div>
+                </div>
+              </div>
+              <div class="ci-item">
+                <div class="ci-icon"><i class="ti ti-map"></i></div>
+                <div>
+                  <div class="ci-label">Shahar</div>
+                  <div class="ci-val">Termiz, Surxondaryo viloyati, O'zbekiston</div>
+                </div>
+              </div>
+            </div>
+            <div class="cf">
+              <div class="cf-title">Tezkor murojaat</div>
+              <div class="frow">
+                <div class="fg"><label class="fl">Ismingiz *</label><input class="fi" id="fn"
+                    placeholder="Ism Familiya" /></div>
+                <div class="fg"><label class="fl">Telefon</label><input class="fi" id="fp"
+                    placeholder="+998 90 XXX XX XX" /></div>
+              </div>
+              <div class="fg"><label class="fl">Elektron pochta *</label><input class="fi" id="fe"
+                  placeholder="example@mail.com" /></div>
+              <div class="fg"><label class="fl">Murojaat turi</label>
+                <select class="fs" id="ft">
+                  <option value="">— Tanlang —</option>
+                  <option>Ta'lim bo'yicha savol</option>
+                  <option>Hamkorlik taklifi</option>
+                  <option>Ilmiy tadqiqot</option>
+                  <option>Ish joyi</option>
+                  <option>Boshqa</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl">Xabar mazmuni *</label><textarea class="fta" id="fm"
+                  placeholder="Xabaringizni yozing..."></textarea></div>
+              <button class="btn-blue" style="width:100%;justify-content:center" onclick="submitForm()"><i
+                  class="ti ti-send"></i>Yuborish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="divider"></div>
+    <footer>
+      <div class="ft-logo">TerDMAU — Neftgaz va Konchilik Ishi Kafedra Portali</div>
+      <div class="ft-sub">Termiz davlat muhandislik va agrotexnologiyalar universiteti</div>
+      <div class="ft-links">
+        <button class="ft-l" onclick="go('home')">Bosh sahifa</button>
+        <button class="ft-l" onclick="go('about')">Kafedra haqida</button>
+        <button class="ft-l" onclick="go('teachers')">O'qituvchilar</button>
+        <button class="ft-l" onclick="go('students')">Talabalar</button>
+        <button class="ft-l" onclick="go('achievements')">Yutuqlar</button>
+        <button class="ft-l" onclick="go('news')">Yangiliklar</button>
+        <button class="ft-l" onclick="go('gallery')">Galereya</button>
+        <button class="ft-l" onclick="go('contact')">Bog'lanish</button>
+      </div>
+      <div class="ft-copy">© 2025 TerDMAU Neftgaz va Konchilik Ishi Kafedra Portali. Barcha huquqlar himoyalangan.</div>
+    </footer>
+
+  </div><!-- portal -->
+
+  <script>
+    /* ── LOADER ── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('out');
+        animC(document.querySelectorAll('#page-home [data-c]'));
+      }, 1400);
+    });
+
+    /* ── PAGES ── */
+    const PG = ['home', 'about', 'teachers', 'students', 'achievements', 'news', 'gallery', 'contact'];
+    const NL_MAP = { home: 'Bosh', about: 'Kafedra', teachers: "O'qit", students: 'Talabalar', achievements: 'Yutuqlar', news: 'Yangi', gallery: 'Galereya', contact: "Bog'" };
+    let chartsOk = false;
+
+    function go(n) {
+      PG.forEach(p => document.getElementById('page-' + p)?.classList.remove('on'));
+      document.querySelectorAll('.nl').forEach(l => l.classList.remove('on'));
+      document.getElementById('page-' + n)?.classList.add('on');
+      document.querySelectorAll('.nl').forEach(l => { if (l.textContent.trim().startsWith(NL_MAP[n] || '__')) l.classList.add('on'); });
+      document.getElementById('navLinks').classList.remove('mob');
+      scrollTo({ top: 0, behavior: 'smooth' });
+      if (n === 'achievements' && !chartsOk) { buildCharts(); chartsOk = true; }
+      if (n === 'achievements') animC(document.querySelectorAll('#page-achievements [data-c]'));
+    }
+
+    function toggleMob() { document.getElementById('navLinks').classList.toggle('mob'); }
+
+    /* ── SEARCH ── */
+    const SD = [
+      { i: 'ti-user', t: 'Kafedra mudiri', s: 'PhD, dotsent', p: 'teachers' },
+      { i: 'ti-user', t: 'Professor', s: 'DSc, professor', p: 'teachers' },
+      { i: 'ti-user', t: 'Dotsent — Konchilik', s: 'PhD, dotsent', p: 'teachers' },
+      { i: 'ti-award', t: "Xalqaro olimpiada g'olibi", s: '2024 — 1-o\'rin', p: 'achievements' },
+      { i: 'ti-file-text', t: 'WOS maqolalar', s: '8 ta — 2023-2024', p: 'achievements' },
+      { i: 'ti-certificate', t: 'Patent', s: '3 ta ixtiro patenti', p: 'achievements' },
+      { i: 'ti-school', t: 'Neftgazchilik muhandisligi', s: 'Ta\'lim yo\'nalishi', p: 'about' },
+      { i: 'ti-school', t: 'Konchilik muhandisligi', s: 'Ta\'lim yo\'nalishi', p: 'about' },
+      { i: 'ti-school', t: "Burg'ulash texnologiyasi", s: "Ta'lim yo'nalishi", p: 'about' },
+      { i: 'ti-news', t: 'Yangiliklar', s: 'Kafedra yangiliklari', p: 'news' },
+      { i: 'ti-photo', t: 'Laboratoriya galereya', s: 'Suratlar', p: 'gallery' },
+      { i: 'ti-map-pin', t: "Bog'lanish", s: 'Telefon va email', p: 'contact' },
+    ];
+    function openSrch() { document.getElementById('sov').classList.add('open'); setTimeout(() => document.getElementById('sinput').focus(), 80); }
+    function closeSrch() { document.getElementById('sov').classList.remove('open'); document.getElementById('sinput').value = ''; document.getElementById('sres').innerHTML = ''; }
+    function doSearch(v) {
+      const r = document.getElementById('sres');
+      if (!v.trim()) { r.innerHTML = ''; return; }
+      const q = v.toLowerCase();
+      const f = SD.filter(d => d.t.toLowerCase().includes(q) || d.s.toLowerCase().includes(q));
+      r.innerHTML = f.length ? f.map(d => `<div class="s-item" onclick="closeSrch();go('${d.p}')"><i class="ti ${d.i}"></i><div><div class="s-item-title">${d.t}</div><div class="s-item-sub">${d.s}</div></div></div>`).join('') : `<div class="s-item"><i class="ti ti-search-off"></i><div><div class="s-item-title">Natija topilmadi</div><div class="s-item-sub">Boshqa kalit so'z kiriting</div></div></div>`;
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSrch(); if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSrch(); } });
+
+    /* ── FILTER ── */
+    function filt(t, b) {
+      document.querySelectorAll('.ftab').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      document.querySelectorAll('.stcard').forEach(c => { c.style.display = (t === 'all' || c.dataset.t === t) ? '' : 'none'; });
+    }
+
+    /* ── COUNTER ── */
+    function animC(els) {
+      els.forEach(el => {
+        const target = parseInt(el.dataset.c); let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const tm = setInterval(() => { cur = Math.min(cur + step, target); el.textContent = cur + (target > 5 ? '+' : ''); if (cur >= target) clearInterval(tm); }, 28);
+      });
+    }
+
+    /* ── MODAL ── */
+    function openModal(em, t, d) {
+      document.getElementById('mem').textContent = em;
+      document.getElementById('mttl').textContent = t;
+      document.getElementById('mdsc').textContent = d;
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+    /* ── TOAST ── */
+    function toast(m) {
+      const t = document.getElementById('toast');
+      document.getElementById('tmsg').textContent = m;
+      t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3600);
+    }
+
+    /* ── FORM ── */
+    function submitForm() {
+      const n = document.getElementById('fn').value.trim();
+      const e = document.getElementById('fe').value.trim();
+      const m = document.getElementById('fm').value.trim();
+      if (!n || !e || !m) { toast('⚠️ Barcha majburiy (*) maydonlarni to\'ldiring!'); return; }
+      if (!/\S+@\S+\.\S+/.test(e)) { toast('⚠️ Elektron pochta manzili noto\'g\'ri!'); return; }
+      toast('✅ Xabar muvaffaqiyatli yuborildi! 24 soat ichida javob beramiz.');
+      ['fn', 'fe', 'fp', 'fm'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('ft').value = '';
+    }
+
+    /* ── BACK TOP ── */
+    window.addEventListener('scroll', () => document.getElementById('bTop').classList.toggle('vis', scrollY > 400));
+
+    /* ── CHARTS ── */
+    function buildCharts() {
+      ['chart1', 'chart2'].forEach(id => { const c = Chart.getChart(id); if (c) c.destroy(); });
+      new Chart(document.getElementById('chart1'), {
+        type: 'bar',
+        data: { labels: ['2019', '2020', '2021', '2022', '2023', '2024'], datasets: [{ label: 'WOS/Scopus maqolalar', data: [2, 3, 5, 6, 7, 8], backgroundColor: 'rgba(37,99,235,0.75)', borderColor: 'rgba(37,99,235,1)', borderWidth: 1, borderRadius: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.06)' } }, x: { grid: { color: 'rgba(0,0,0,0.06)' } } } }
+      });
+      new Chart(document.getElementById('chart2'), {
+        type: 'doughnut',
+        data: { labels: ["Neftgazchilik", "Konchilik", "Burg'ulash", "Geologiya", "Boshqa"], datasets: [{ data: [38, 25, 20, 12, 5], backgroundColor: ['rgba(37,99,235,0.8)', 'rgba(14,165,233,0.8)', 'rgba(5,150,105,0.8)', 'rgba(217,119,6,0.8)', 'rgba(220,38,38,0.7)'], borderWidth: 2, borderColor: '#fff' }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+  </script>
+</body>
+
+</html>
